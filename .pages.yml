@@ -1,0 +1,162 @@
+media:
+  input: uploads
+  output: /uploads
+content:
+- name: portfolio
+  label: Suzanne Pan · 个人主页（仅公开内容）
+  type: file
+  path: profile.json
+  fields:
+  - name: name
+    label: 姓名
+    type: string
+    required: true
+  - name: role
+    label: 身份与机构
+    type: string
+    required: true
+  - name: field
+    label: 专业方向
+    type: string
+    required: true
+  - name: headline
+    label: 首页标题
+    type: string
+    required: true
+  - name: intro
+    label: 个人介绍
+    type: text
+    required: true
+  - name: background
+    label: 背景
+    type: text
+    required: true
+  - name: image
+    label: 更换首页图片（留空使用 wetland.png）
+    type: image
+    required: false
+  - name: imageAlt
+    label: 图片描述
+    type: string
+    required: true
+  - name: imageCredit
+    label: 图片署名
+    type: string
+    required: false
+  - name: interests
+    label: 研究兴趣（仅公开概述）
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: 方向
+      type: string
+      required: true
+    - name: summary
+      label: 副标题
+      type: string
+      required: true
+    - name: detail
+      label: 弹窗简介
+      type: text
+      required: true
+  - name: experience
+    label: 工作与研究经历
+    type: object
+    list: true
+    fields:
+    - name: period
+      label: 时间
+      type: string
+      required: true
+    - name: title
+      label: 职位或学位
+      type: string
+      required: true
+    - name: place
+      label: 机构与地区
+      type: string
+      required: true
+    - name: description
+      label: 补充介绍
+      type: text
+      required: false
+  - name: education
+    label: 教育背景
+    type: object
+    list: true
+    fields:
+    - name: period
+      label: 时间
+      type: string
+      required: true
+    - name: title
+      label: 职位或学位
+      type: string
+      required: true
+    - name: place
+      label: 机构与地区
+      type: string
+      required: true
+    - name: description
+      label: 补充介绍
+      type: text
+      required: false
+  - name: publications
+    label: 已发表论文
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: 论文题目
+      type: string
+      required: true
+    - name: citation
+      label: 作者、期刊及年份
+      type: string
+      required: true
+    - name: link
+      label: 论文网址
+      type: string
+      required: true
+  - name: notes
+    label: 公开笔记
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: 标题
+      type: string
+      required: true
+    - name: summary
+      label: 摘要与日期
+      type: string
+      required: true
+    - name: link
+      label: 已有文章网址或相对路径
+      type: string
+      required: false
+    - name: body
+      label: 新文章正文（无链接时在弹窗中显示）
+      type: text
+      required: false
+  - name: contact
+    label: 合作介绍
+    type: text
+    required: true
+  - name: email
+    label: 公开邮箱
+    type: string
+    required: true
+  - name: github
+    label: GitHub 主页
+    type: string
+    required: true
+  - name: linkedin
+    label: LinkedIn 网址
+    type: string
+    required: false
+  - name: cv
+    label: 公开版简历 PDF
+    type: file
+    required: false
