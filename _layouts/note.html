@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} — {{ site.data.home.name | escape }}</title>
+<meta name="description" content="{{ page.summary | escape }}">
+<link rel="stylesheet" href="/journal.css">
+<body id="top">
+<a href="#article" class="skip">Skip to content</a>
+<progress max="1" value="0" aria-label="Reading progress"></progress>
+<header><a href="/" class="logo">S<i>P</i></a><a href="/#work">Research</a><a href="/#about">Profile</a><a href="/blog/">Journal</a><a href="/#contact">Contact</a></header>
+<div class="hero"><small>Field notes　 /　 {{ page.topic | escape }}</small>
+<h1>{{ page.title | escape }}</h1>
+<p>{{ page.summary | escape }}</p>
+<div>{{ site.data.home.name | escape }}　·　{{ page.date | date: '%d %B %Y' }} <span id="duration"></span></div>
+{% if page.cover and page.cover != '' %}<img src="{{ page.cover | escape }}" alt="{{ page.alt | escape }}">{% endif %}
+</div>
+<main><aside><small>On this page</small><nav></nav></aside>
+<article id="article">{{ content }}</article></main>
+<footer><a href="/blog/">← All notes</a><a href="mailto:{{ site.data.contact.email | escape }}">Email ↗</a><a href="{{ site.data.contact.github | escape }}">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const article=document.querySelector('article'), nav=document.querySelector('nav');
+const heads=[...article.querySelectorAll('h2')];
+document.querySelector('#duration').textContent=' · '+Math.max(1,Math.ceil(article.textContent.trim().split(/\s+/).length/200))+' min read';
+if(!heads.length)nav.parentElement.hidden=true;
+heads.forEach((h,i)=>{
+ if(!h.id)h.id='section-'+i;
+ const link=document.createElement('a');link.textContent=h.textContent;link.href='#'+h.id;nav.append(link)
+});
+article.querySelectorAll('pre').forEach(pre=>{
+ const btn=document.createElement('button');btn.textContent='Copy';btn.setAttribute('aria-live','polite');
+ btn.onclick=async()=>{
+ try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='Copied ✓'}
+ catch{getSelection().selectAllChildren(pre);btn.textContent='Selected · copy manually'}
+ setTimeout(()=>btn.textContent='Copy',2000)
+ };
+ pre.before(btn);
+});
+function highlight(){
+ const current=heads.filter(h=>h.getBoundingClientRect().top<=120).pop()||heads[0];
+ Array.from(nav.children).forEach((a,i)=>a.classList.toggle('active',heads[i]===current));
+ document.querySelector('progress').value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
+}
+addEventListener('scroll',highlight,{passive:true});addEventListener('resize',highlight);highlight();
+</script></body></html>

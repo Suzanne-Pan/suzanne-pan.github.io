@@ -1,0 +1,19 @@
+{
+  "interests": [
+    {
+      "title": "Urban hydrology",
+      "summary": "Rainfall, runoff and urban drainage",
+      "detail": "How does the path of rain change as a city grows? I’m interested in how streets, buildings and green spaces shape the movement of water through urban catchments."
+    },
+    {
+      "title": "Nature-based solutions",
+      "summary": "Urban vegetation and green infrastructure",
+      "detail": "I’m interested in the role of urban vegetation and green infrastructure in sustainable water management and flood mitigation."
+    },
+    {
+      "title": "Climate & flood risk",
+      "summary": "Climate adaptation and flood risk assessment",
+      "detail": "I study how changing rainfall patterns affect flood risk and how climate information can inform decisions about urban water management."
+    }
+  ]
+}

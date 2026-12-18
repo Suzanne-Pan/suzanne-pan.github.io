@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en-AU">
 <head>
@@ -6,7 +9,7 @@
 <title>Suzanne Pan — Urban hydrology</title>
 <meta name="description" content="Suzanne Pan is a PhD candidate at Flinders University studying urban hydrology and flood risk.">
 <meta name="theme-color" content="#082a26">
-<link rel="stylesheet" href="pan.css?v=water4">
+<link rel="stylesheet" href="pan.css?v=journal5">
 </head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
@@ -24,6 +27,7 @@
 <a href="#work">Research interests</a>
 <a href="#experience">Experience</a>
 <a href="#writing">Publications</a>
+<a href="#notes">Blog</a>
 <a href="#contact">Contact</a>
 </nav>
 <div class="social"></div>
@@ -42,14 +46,34 @@
 <section id="experience"><h2 class="label">03　/　Experience</h2>
 <div id="jobs"></div><h3 class="label secondary">Education</h3><div id="study"></div></section>
 <section id="writing"><h2 class="label">04　/　Publications</h2>
-<div id="papers"></div><div id="notes"><h3 class="label secondary">Notes</h3></div></section>
-<section id="contact"><h2 class="label">05　/　Contact</h2><p></p><div class="social"></div></section>
+<div id="papers"></div></section>
+<section id="notes">
+<h2 class="label">05　/　Journal</h2>
+{% assign articles = site.notes | sort: 'date' | reverse %}
+{% for post in articles limit:3 %}
+<a class="project" href="{{ post.url | escape }}"><span>{{ post.title | escape }}</span>
+<small>{{ post.date | date: '%d %b %Y' }} · {{ post.topic | escape }}</small>
+<p>{{ post.summary | escape }}</p></a>
+{% endfor %}
+<a class="allposts" href="/blog/">All notes　↗</a>
+</section>
+<section id="contact"><h2 class="label">06　/　Contact</h2><p></p><div class="social"></div></section>
 <footer><a href="#top">Back to top ↑</a><p></p><small></small></footer>
 </main></div>
 <dialog aria-labelledby="panel-title">
 <form method="dialog"><button autofocus>Close　×</button></form>
 <div id="panel"></div>
 </dialog>
+<div id="data" hidden>
+<div>{{ site.data.home | jsonify | escape }}</div>
+<div>{{ site.data.about | jsonify | escape }}</div>
+<div>{{ site.data.research | jsonify | escape }}</div>
+<div>{{ site.data.experience | jsonify | escape }}</div>
+<div>{{ site.data.education | jsonify | escape }}</div>
+<div>{{ site.data.publications | jsonify | escape }}</div>
+<div>{{ site.data.resume | jsonify | escape }}</div>
+<div>{{ site.data.contact | jsonify | escape }}</div>
+</div>
 <script>
 const $=selector=>document.querySelector(selector);
 function add(parent,tag,text,cls){
@@ -113,8 +137,8 @@ function profile(p){
   }
  }
  for(const pub of p.publications||[])card($('#papers'),pub,'Publication');
- $('#notes').hidden=!p.notes?.length;
- for(const note of p.notes||[])card($('#notes'),note,'Notes');
+
+
  $('#contact p').textContent=p.contact;
  for(const bar of document.querySelectorAll('.social')){
   link(bar,'Email','mailto:'+p.email);
@@ -152,13 +176,13 @@ if(!reduce.matches && matchMedia('(pointer:fine)').matches){
  });
 }
 }
-async function loadProfile(){
- const response=await fetch('profile.json',{cache:'no-cache'});
- if(!response.ok)throw Error('Profile unavailable');
- return response.json();
-}
-loadProfile().then(profile).then(navigation).catch(()=>{
+try {
+ const data=Array.from(document.querySelectorAll('#data div'),node=>JSON.parse(node.textContent));
+ profile(Object.assign({},...data));
+ navigation();
+} catch (error) {
  $('#notice').hidden=false;
- $('#notice').textContent='The profile could not load. Please refresh the page or visit again shortly.';
-});
+ $('#notice').textContent='Profile unavailable. Please refresh the page.';
+ console.error(error);
+}
 </script></body></html>

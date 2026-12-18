@@ -1,0 +1,26 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal — {{ site.data.home.name | escape }}</title>
+<link rel="stylesheet" href="/journal.css">
+<body id="top">
+<header><a href="/" class="logo">S<i>P</i></a><a href="/#work">Research</a><a href="/#about">Profile</a><a href="/#contact">Contact</a></header>
+<div class="hero"><small>{{ site.data.home.name | escape }}　 /　 Writing</small>
+<h1>Field <i>notes</i></h1>
+<label>Category　<select id="category"><option value="">All topics</option></select></label>
+{% assign articles = site.notes | sort: 'date' | reverse %}
+{% for post in articles %}
+<a class="entry" href="{{ post.url | escape }}" data-topic="{{ post.topic | escape }}">
+<small>{{ post.date | date: '%d %b %Y' }}　·　{{ post.topic | escape }}</small>
+<h2>{{ post.title | escape }} ↗</h2><p>{{ post.summary | escape }}</p></a>
+{% endfor %}
+</div>
+<footer><a href="/#notes">← Back to portfolio</a><a href="#top">Top ↑</a></footer>
+<script>
+const menu=document.querySelector('select'),rows=Array.from(document.querySelectorAll('.entry'));
+for(const topic of new Set(rows.map(el=>el.dataset.topic)))menu.add(new Option(topic,topic));
+menu.onchange=()=>rows.forEach(el=>el.hidden=!!menu.value&&el.dataset.topic!==menu.value);
+</script></body></html>

@@ -84,3 +84,6 @@ div.project:after{display:none}
 #about h2{max-width:19ch}
 #cover[hidden]{display:none}
 @media(max-width:900px){.social{font-size:18px}}
+#notes .project p{font-size:16px;color:var(--soft);margin-bottom:0}
+.allposts{display:inline-block;margin-top:20px;color:var(--gold);border-bottom:1px solid}
+@media(min-width:901px) and (max-height:810px){header{padding-block:32px}nav{gap:6px}}

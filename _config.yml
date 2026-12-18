@@ -1,0 +1,19 @@
+title: Suzanne Pan
+url: https://suzanne-pan.github.io
+timezone: Australia/Adelaide
+markdown: kramdown
+kramdown:
+  input: GFM
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+exclude:
+  - profile.json
+  - README.md
