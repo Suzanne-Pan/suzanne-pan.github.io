@@ -2,10 +2,10 @@ media:
   input: uploads
   output: /uploads
 content:
-- name: portfolio
-  label: Suzanne Pan · 个人主页（仅公开内容）
+- name: home
+  label: 首页 · Home
   type: file
-  path: profile.json
+  path: _data/home.json
   fields:
   - name: name
     label: 姓名
@@ -23,14 +23,6 @@ content:
     label: 首页标题
     type: string
     required: true
-  - name: intro
-    label: 个人介绍
-    type: text
-    required: true
-  - name: background
-    label: 背景
-    type: text
-    required: true
   - name: image
     label: 更换首页图片（留空使用 wetland.png）
     type: image
@@ -43,10 +35,31 @@ content:
     label: 图片署名
     type: string
     required: false
+- name: about
+  label: 个人简介 · About
+  type: file
+  path: _data/about.json
+  fields:
+  - name: intro
+    label: 个人介绍
+    type: text
+    required: true
+  - name: background
+    label: 背景
+    type: text
+    required: true
+- name: research
+  label: 研究兴趣 · Research
+  type: file
+  path: _data/research.json
+  fields:
   - name: interests
     label: 研究兴趣（仅公开概述）
     type: object
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
     fields:
     - name: title
       label: 方向
@@ -60,10 +73,18 @@ content:
       label: 弹窗简介
       type: text
       required: true
+- name: experience
+  label: 工作经历 · Experience
+  type: file
+  path: _data/experience.json
+  fields:
   - name: experience
     label: 工作与研究经历
     type: object
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
     fields:
     - name: period
       label: 时间
@@ -81,10 +102,18 @@ content:
       label: 补充介绍
       type: text
       required: false
+- name: education
+  label: 教育背景 · Education
+  type: file
+  path: _data/education.json
+  fields:
   - name: education
     label: 教育背景
     type: object
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
     fields:
     - name: period
       label: 时间
@@ -102,10 +131,18 @@ content:
       label: 补充介绍
       type: text
       required: false
+- name: publications
+  label: 已发表论文 · Publications
+  type: file
+  path: _data/publications.json
+  fields:
   - name: publications
     label: 已发表论文
     type: object
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
     fields:
     - name: title
       label: 论文题目
@@ -119,27 +156,54 @@ content:
       label: 论文网址
       type: string
       required: true
-  - name: notes
-    label: 公开笔记
-    type: object
-    list: true
-    fields:
-    - name: title
-      label: 标题
-      type: string
-      required: true
-    - name: summary
-      label: 摘要与日期
-      type: string
-      required: true
-    - name: link
-      label: 已有文章网址或相对路径
-      type: string
-      required: false
-    - name: body
-      label: 新文章正文（无链接时在弹窗中显示）
-      type: text
-      required: false
+- name: notes
+  label: 公开博客 · Blog
+  type: collection
+  path: _notes
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    label: 标题
+    type: string
+    required: true
+  - name: date
+    label: 发布日期
+    type: date
+    required: true
+  - name: topic
+    label: 分类
+    type: string
+    required: true
+  - name: summary
+    label: 摘要
+    type: text
+    required: true
+  - name: cover
+    label: 封面
+    type: image
+    required: false
+  - name: alt
+    label: 封面描述
+    type: string
+    required: false
+  - name: body
+    label: 正文（只填写可公开的内容）
+    type: rich-text
+    required: true
+- name: resume
+  label: 公开简历 · CV
+  type: file
+  path: _data/resume.json
+  fields:
+  - name: cv
+    label: 公开版简历 PDF
+    type: file
+    required: false
+- name: contact
+  label: 联系方式 · Contact
+  type: file
+  path: _data/contact.json
+  fields:
   - name: contact
     label: 合作介绍
     type: text
@@ -155,8 +219,4 @@ content:
   - name: linkedin
     label: LinkedIn 网址
     type: string
-    required: false
-  - name: cv
-    label: 公开版简历 PDF
-    type: file
     required: false
