@@ -48,14 +48,14 @@ layout: null
 <section id="writing"><h2 class="label">04　/　Publications</h2>
 <div id="papers"></div></section>
 <section id="notes">
-<h2 class="label">05　/　Journal</h2>
+<h2 class="label">05　/　Blog</h2>
 {% assign articles = site.notes | sort: 'date' | reverse %}
 {% for post in articles limit:3 %}
 <a class="project" href="{{ post.url | escape }}"><span>{{ post.title | escape }}</span>
 <small>{{ post.date | date: '%d %b %Y' }} · {{ post.topic | escape }}</small>
 <p>{{ post.summary | escape }}</p></a>
 {% endfor %}
-<a class="allposts" href="/blog/">All notes　↗</a>
+<a class="allposts" href="/blog/">View all posts　↗</a>
 </section>
 <section id="contact"><h2 class="label">06　/　Contact</h2><p></p><div class="social"></div></section>
 <footer><a href="#top">Back to top ↑</a><p></p><small></small></footer>
