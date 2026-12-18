@@ -1,30 +1,83 @@
 {
-  "name":"Suzanne Pan",
-  "role":"PhD Candidate · Flinders University",
-  "field":"Urban hydrology & stormwater management",
-  "headline":"How much rain can a city absorb?",
-  "intro":"I’m an urban hydrology researcher based in Adelaide, Australia. I study how water moves through cities and how we can manage stormwater to reduce flood risk.",
-  "background":"My background spans hydraulic engineering in China, flood risk management in Europe and software development in IT consulting. I now use hydrological modelling and data analysis to explore questions about water in urban environments.",
-  "imageAlt":"Illustration of an urban wetland surrounded by eucalyptus trees",
-  "imageCredit":"Wetland illustration generated with OpenAI",
-  "interests":[
-    {"title":"Urban hydrology","summary":"Rainfall, runoff and urban drainage","detail":"How does the path of rain change as a city grows? I’m interested in how streets, buildings and green spaces shape the movement of water through urban catchments."},
-    {"title":"Nature-based solutions","summary":"Urban vegetation and green infrastructure","detail":"I’m interested in the role of urban vegetation and green infrastructure in sustainable water management and flood mitigation."},
-    {"title":"Climate & flood risk","summary":"Climate adaptation and flood risk assessment","detail":"I study how changing rainfall patterns affect flood risk and how climate information can inform decisions about urban water management."}
+  "name": "Suzanne Pan",
+  "role": "PhD Candidate · Flinders University",
+  "field": "Urban hydrology & stormwater management",
+  "headline": "How much rain can a city absorb?",
+  "intro": "I’m an urban hydrology researcher based in Adelaide, Australia. I study how water moves through cities and how we can manage stormwater to reduce flood risk.",
+  "background": "My background spans hydraulic engineering in China, flood risk management in Europe and software development in IT consulting. I now use hydrological modelling and data analysis to explore questions about water in urban environments.",
+  "imageAlt": "Illustration of an urban wetland surrounded by eucalyptus trees",
+  "imageCredit": "Wetland illustration generated with OpenAI",
+  "interests": [
+    {
+      "title": "Urban hydrology",
+      "summary": "Rainfall, runoff and urban drainage",
+      "detail": "How does the path of rain change as a city grows? I’m interested in how streets, buildings and green spaces shape the movement of water through urban catchments."
+    },
+    {
+      "title": "Nature-based solutions",
+      "summary": "Urban vegetation and green infrastructure",
+      "detail": "I’m interested in the role of urban vegetation and green infrastructure in sustainable water management and flood mitigation."
+    },
+    {
+      "title": "Climate & flood risk",
+      "summary": "Climate adaptation and flood risk assessment",
+      "detail": "I study how changing rainfall patterns affect flood risk and how climate information can inform decisions about urban water management."
+    }
   ],
-  "experience":[
-    {"period":"2026","title":"Teaching Assistant","place":"Flinders University · Australia","description":"I guided students through groundwater recharge modelling, from setting up a model to interpreting its results."},
-    {"period":"2023–24","title":"Visiting Research Student","place":"Flinders University · Australia","description":"I developed climate projections for South Australia and prepared technical factsheets for industry partners."},
-    {"period":"2022–23","title":"Software Developer","place":"IT consulting · China","description":"I worked on software applications, databases and quality assurance in Agile teams."}
+  "experience": [
+    {
+      "period": "2026",
+      "title": "Teaching Assistant",
+      "place": "Flinders University · Australia",
+      "description": "I guided students through groundwater recharge modelling, from setting up a model to interpreting its results."
+    },
+    {
+      "period": "2023–24",
+      "title": "Visiting Research Student",
+      "place": "Flinders University · Australia",
+      "description": "I developed climate projections for South Australia and prepared technical factsheets for industry partners."
+    },
+    {
+      "period": "2022–23",
+      "title": "Software Developer",
+      "place": "IT consulting · China",
+      "description": "I worked on software applications, databases and quality assurance in Agile teams."
+    }
   ],
-  "education":[
-    {"period":"2024–present","title":"PhD in Science and Engineering","place":"Flinders University · Australia","description":"Expected completion in September 2027."},
-    {"period":"2020–22","title":"MSc in Flood Risk Management","place":"TU Dresden · Germany and IHE Delft · The Netherlands","description":"Erasmus Mundus Scholarship, European Commission (2020)."},
-    {"period":"2015–19","title":"BEng in Hydraulic and Hydropower Engineering","place":"Wuhan University · China"}
+  "education": [
+    {
+      "period": "2024–present",
+      "title": "PhD in Science and Engineering",
+      "place": "Flinders University · Australia",
+      "description": "Expected completion in September 2027."
+    },
+    {
+      "period": "2020–22",
+      "title": "MSc in Flood Risk Management",
+      "place": "TU Dresden · Germany and IHE Delft · The Netherlands",
+      "description": "Erasmus Mundus Scholarship, European Commission (2020)."
+    },
+    {
+      "period": "2015–19",
+      "title": "BEng in Hydraulic and Hydropower Engineering",
+      "place": "Wuhan University · China"
+    }
   ],
-  "publications":[{"title":"Integrated risk analysis for urban flooding under changing climates","citation":"W. Yang, Z. Zhao, L. Pan et al. · Results in Engineering 24, 103243 (2024)","link":"https://www.sciencedirect.com/science/article/pii/S259012302401497X"}],
-  "notes":[{"title":"Git Basics","summary":"Technical note · Version control · 2023","link":"blog/Git%20Basics/index.html"}],
-  "contact":"I welcome enquiries about research collaborations and professional opportunities in urban hydrology, stormwater management and flood risk assessment.",
-  "email":"susiepan101@gmail.com",
-  "github":"https://github.com/Suzanne-Pan"
+  "publications": [
+    {
+      "title": "Integrated risk analysis for urban flooding under changing climates",
+      "citation": "W. Yang, Z. Zhao, L. Pan et al. · Results in Engineering 24, 103243 (2024)",
+      "link": "https://www.sciencedirect.com/science/article/pii/S259012302401497X"
+    }
+  ],
+  "notes": [
+    {
+      "title": "Git Basics",
+      "summary": "Technical note · Version control · 2023",
+      "link": "blog/Git%20Basics/index.html"
+    }
+  ],
+  "contact": "I welcome professional opportunities in urban hydrology, stormwater management and flood risk assessment.",
+  "email": "suzannepan101@gmail.com",
+  "github": "https://github.com/Suzanne-Pan"
 }
