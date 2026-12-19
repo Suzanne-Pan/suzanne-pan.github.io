@@ -43,7 +43,39 @@ layout: null
 </section>
 <section id="work"><h2 class="label">02　/　Research interests</h2></section>
 <section id="experience"><h2 class="label">03　/　Experience</h2>
-<div id="jobs"></div><h3 class="label secondary">Education</h3><div id="study"></div></section>
+<div id="jobs"></div>
+
+<!-- Technical Expertise -->
+
+<h3 class="label secondary">
+  Technical Expertise
+</h3>
+
+<div class="expertise-list">
+
+  {% for skill in site.data.expertise.expertise %}
+
+  <div class="expertise-item">
+
+    <h4>{{ skill.title | escape }}</h4>
+
+    <p>{{ skill.tools | escape }}</p>
+
+  </div>
+
+  {% endfor %}
+
+</div>
+
+<!-- Education -->
+
+<h3 class="label secondary">
+  Education
+</h3>
+
+<div id="study"></div>
+
+</section>
 <section id="writing"><h2 class="label">04　/　Publications</h2>
 <div id="papers"></div></section>
  {% comment %}
