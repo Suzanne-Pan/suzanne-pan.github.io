@@ -102,6 +102,27 @@ content:
       label: 补充介绍
       type: text
       required: false
+- name: expertise
+  label: 专业技能 · Technical Expertise
+  type: file
+  path: _data/expertise.json
+  fields:
+  - name: expertise
+    label: 专业技能分类
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - name: title
+      label: 技能类别
+      type: string
+      required: true
+    - name: tools
+      label: 软件与工具
+      type: string
+      required: true
 - name: education
   label: 教育背景 · Education
   type: file
