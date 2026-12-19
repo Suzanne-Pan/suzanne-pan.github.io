@@ -1,0 +1,20 @@
+{
+  "expertise": [
+    {
+      "title": "Hydrological & Hydraulic Modelling",
+      "tools": "EPA SWMM · HYDRUS · HEC-RAS · MIKE Urban"
+    },
+    {
+      "title": "Geospatial Analysis",
+      "tools": "ArcGIS · QGIS"
+    },
+    {
+      "title": "Data Analysis & Visualisation",
+      "tools": "Python · R"
+    },
+    {
+      "title": "Engineering Design",
+      "tools": "AutoCAD · Revit"
+    }
+  ]
+}
