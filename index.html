@@ -142,7 +142,7 @@ function profile(p){
  $('#contact p').textContent=p.contact;
  for(const bar of document.querySelectorAll('.social')){
   link(bar,'Email','mailto:'+p.email);
-  link(bar,'GitHub',safe(p.github));link(bar,'LinkedIn',safe(p.linkedin));
+  link(bar,'LinkedIn',safe(p.linkedin));
   link(bar,'CV',safe(p.cv));
  }
  $('footer p').textContent='© '+p.name+' · Adelaide, Australia';
