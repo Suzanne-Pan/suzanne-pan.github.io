@@ -1,15 +1,43 @@
 ---
 layout: null
 ---
+{% assign home = site.data.home %}
+{% assign bio = site.data.about %}
+{% assign contact = site.data.contact %}
+{% assign cv = site.data.resume.cv | strip %}
+{% assign image = home.image | default: '/wetland.png' | replace: ' ', '%20' %}
+{% assign linkedin = contact.linkedin | strip %}
+{% assign linkedin_prefix = linkedin | slice: 0, 8 %}
+{% assign cv_prefix = cv | slice: 0, 8 %}
+{% assign cv_start = cv | slice: 0, 1 %}
+{% capture socials %}
+<div class="social">
+  <a href="mailto:{{ contact.email | escape }}">Email ↗</a>
+  {% if linkedin_prefix == 'https://' %}<a href="{{ linkedin | escape }}">LinkedIn ↗</a>{% endif %}
+  {% if cv_prefix == 'https://' or cv_start == '/' %}<a href="{{ cv | replace: ' ', '%20' | escape }}">CV ↗</a>{% endif %}
+</div>
+{% endcapture %}
 <!doctype html>
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suzanne Pan — Urban hydrology</title>
-<meta name="description" content="Suzanne Pan is a PhD candidate at Flinders University studying urban hydrology and flood risk.">
+<title>{{ home.name | escape }} — {{ home.field | escape }}</title>
+<meta name="description" content="{{ home.name | escape }} · {{ home.role | escape }}. {{ bio.intro | escape }}">
 <meta name="theme-color" content="#082a26">
-<link rel="stylesheet" href="pan.css?v=journal5">
+<link rel="canonical" href="{{ site.url | escape }}/">
+<link rel="stylesheet" href="pan.css?v=static6">
+<style>
+#work summary{cursor:pointer;list-style:none}
+#work summary::-webkit-details-marker{display:none}
+#work summary:after{content:"+"}
+#work details[open] summary:after{content:"−"}
+#work details>p{white-space:pre-line;margin:0 0 28px;color:var(--soft)}
+#work summary:hover{color:var(--gold)}
+#study h4{font:400 clamp(28px,2.1vw,37px)/1.15 var(--serif);letter-spacing:-.03em;margin:0}
+@media(max-width:560px){#study h4{font-size:26px}}
+@media print{header{position:static;height:auto}nav,.glow,.contours,dialog{display:none}.layout{display:block}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
@@ -20,31 +48,55 @@ layout: null
 </svg>
 <div class="layout">
 <header>
-<div><h1>Suzanne <i>Pan</i></h1><p class="role"></p><p class="field"></p></div>
+<div>
+  {% assign names = home.name | split: ' ' %}
+  <h1>{% for word in names %}{% if forloop.last %}<i>{{ word | escape }}</i>{% else %}{{ word | escape }} {% endif %}{% endfor %}</h1>
+  <p class="role">{{ home.role | escape }}</p>
+  <p class="field">{{ home.field | escape }}</p>
+</div>
 <nav aria-label="Sections">
-<a href="#about" aria-current="location">About</a>
+<a href="#about">About</a>
 <a href="#work">Research interests</a>
 <a href="#experience">Experience</a>
 <a href="#writing">Publications</a>
 <!-- <a href="#notes">Blog</a> -->
 <a href="#contact">Contact</a>
 </nav>
-<div class="social"></div>
+{{ socials }}
 </header>
 <main>
 <section id="about" tabindex="-1">
-<div class="label">01　/　About</div>
-<h2>Urban hydrology</h2>
-<p id="intro">Suzanne Pan · Flinders University · Adelaide, Australia</p>
-<p id="background"></p>
-<p id="notice" role="status" hidden></p>
-<noscript>Please enable JavaScript to load the full profile.</noscript>
-<img id="cover" alt="" hidden>
+  <div class="label">01　/　About</div>
+  <h2>{{ home.headline | escape }}</h2>
+  <p id="intro">{{ bio.intro | escape }}</p>
+  <p id="background">{{ bio.background | escape }}</p>
+  <img id="cover" src="{{ image | escape }}" alt="{{ home.imageAlt | escape }}" fetchpriority="high">
 </section>
-<section id="work"><h2 class="label">02　/　Research interests</h2></section>
-<section id="experience"><h2 class="label">03　/　Experience</h2>
-<div id="jobs"></div>
 
+<section id="work">
+  <h2 class="label">02　/　Research interests</h2>
+  {% for interest in site.data.research.interests %}
+  <details>
+    <summary class="project"><span>{{ interest.title | escape }}</span><small>{{ interest.summary | escape }}</small></summary>
+    <p>{{ interest.detail | escape }}</p>
+  </details>
+  {% endfor %}
+</section>
+
+<section id="experience">
+<h2 class="label">03　/　Experience</h2>
+<div id="jobs">
+{% for row in site.data.experience.experience %}
+  <div class="item">
+    <span class="years">{{ row.period | escape }}</span>
+    <div>
+      <h3>{{ row.title | escape }}</h3>
+      <small>{{ row.place | escape }}</small>
+      {% if row.description != blank %}<p>{{ row.description | escape }}</p>{% endif %}
+    </div>
+  </div>
+{% endfor %}
+</div>
 <!-- Technical Expertise -->
 
 <h3 class="label secondary">
@@ -67,18 +119,35 @@ layout: null
 
 </div>
 
-<!-- Education -->
 
-<h3 class="label secondary">
-  Education
-</h3>
-
-<div id="study"></div>
-
+<h3 class="label secondary">Education</h3>
+<div id="study">
+{% for row in site.data.education.education %}
+  <div class="item">
+    <span class="years">{{ row.period | escape }}</span>
+    <div>
+      <h4>{{ row.title | escape }}</h4>
+      <small>{{ row.place | escape }}</small>
+      {% if row.description != blank %}<p>{{ row.description | escape }}</p>{% endif %}
+    </div>
+  </div>
+{% endfor %}
+</div>
 </section>
-<section id="writing"><h2 class="label">04　/　Publications</h2>
-<div id="papers"></div></section>
- {% comment %}
+
+<section id="writing">
+<h2 class="label">04　/　Publications</h2>
+<div id="papers">
+  {% for paper in site.data.publications.publications %}
+  {% assign protocol = paper.link | slice: 0, 8 %}
+  {% if protocol == 'https://' %}<a class="project" href="{{ paper.link | escape }}">{% else %}<div class="project">{% endif %}
+    <span>{{ paper.title | escape }}</span>
+    <small>{{ paper.citation | escape }}</small>
+  {% if protocol == 'https://' %}</a>{% else %}</div>{% endif %}
+  {% endfor %}
+</div>
+</section>
+{% comment %}
 <section id="notes">
 <h2 class="label">05　/　Blog</h2>
 {% assign articles = site.notes | sort: 'date' | reverse %}
@@ -90,99 +159,50 @@ layout: null
 <a class="allposts" href="/blog/">View all posts　↗</a>
 </section>
 {% endcomment %}
-<section id="contact"><h2 class="label">05　/　Contact</h2><p></p><div class="social"></div></section>
-<footer><a href="#top">Back to top ↑</a><p></p><small></small></footer>
+<section id="contact">
+  <h2 class="label">05　/　Contact</h2>
+  <p>{{ contact.contact | escape }}</p>
+  {{ socials }}
+</section>
+<footer>
+  <a href="#top">Back to top ↑</a>
+  <p>© {{ home.name | escape }} · Adelaide, Australia</p>
+  {% if home.imageCredit != blank %}<small>{{ home.imageCredit | escape }}</small>{% endif %}
+</footer>
 </main></div>
 <dialog aria-labelledby="panel-title">
 <form method="dialog"><button autofocus>Close　×</button></form>
 <div id="panel"></div>
 </dialog>
-<div id="data" hidden>
-<div>{{ site.data.home | jsonify | escape }}</div>
-<div>{{ site.data.about | jsonify | escape }}</div>
-<div>{{ site.data.research | jsonify | escape }}</div>
-<div>{{ site.data.experience | jsonify | escape }}</div>
-<div>{{ site.data.education | jsonify | escape }}</div>
-<div>{{ site.data.publications | jsonify | escape }}</div>
-<div>{{ site.data.resume | jsonify | escape }}</div>
-<div>{{ site.data.contact | jsonify | escape }}</div>
-</div>
 <script>
-const $=selector=>document.querySelector(selector);
-function add(parent,tag,text,cls){
- const el=document.createElement(tag);
- if(text!=null)el.textContent=text;
- if(cls)el.className=cls;
- parent.append(el);
- return el;
-}
-function safe(value){
- if(!value)return '';
- try{
- const url=new URL(value,'https://suzanne-pan.github.io/');
- return url.protocol==='https:' ? url.href : '';
- }catch{return ''}
-}
-function link(parent,title,url){
- if(!url)return;
- const a=add(parent,'a',title+' ↗');a.href=url;
-}
-const dialog=$('dialog');
-function card(parent,post,category){
- const href=safe(post.link);
- const el=add(parent,href?'a':post.body||post.detail?'button':'div',null,'project');
- add(el,'span',post.title);add(el,'small',post.summary||post.citation);
- if(href){el.href=href;return}
- if(el.tagName!=='BUTTON')return;
- el.setAttribute('aria-haspopup','dialog');
- el.onclick=()=>{
-  const panel=$('#panel');panel.replaceChildren();
-  add(panel,'div',category,'label');
-  add(panel,'h2',post.title).id='panel-title';
-  add(panel,'p',post.detail||post.body);
-  dialog.showModal();dialog.scrollTop=0;
- };
-}
-dialog.addEventListener('click',e=>{
- if(e.target===dialog && e.clientX<dialog.getBoundingClientRect().left)dialog.close()
-});
-function profile(p){
- const names=p.name.trim().split(/\s+/);
- const last=names.pop();
- $('h1').textContent=names.join(' ')+' ';
- add($('h1'),'i',last);
- document.title=p.name+' — '+p.field;
- $('.role').textContent=p.role;$('.field').textContent=p.field;
- $('#about h2').textContent=p.headline;
- $('#intro').textContent=p.intro;$('#background').textContent=p.background;
- const cover=$('#cover');
- cover.alt=p.imageAlt;cover.onerror=()=>cover.hidden=true;
- cover.src=safe(p.image)||'wetland.png';cover.hidden=false;
- for(const item of p.interests||[])card($('#work'),item,'Research interests');
- for(const [id,rows] of [['#jobs',p.experience],['#study',p.education]]){
-  for(const r of rows||[]){
-   const row=add($(id),'div',null,'item');
-   add(row,'span',r.period,'years');
-   const col=add(row,'div');
-   add(col,'h3',r.title);add(col,'small',r.place);
-   if(r.description)add(col,'p',r.description);
+// Enhance native disclosures only when the browser supports modal dialogs.
+const dialog=document.querySelector('dialog');
+if(typeof dialog.showModal==='function'){
+  const panel=document.getElementById('panel');
+  for(const details of document.querySelectorAll('#work details')){
+    const summary=details.querySelector('summary');
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='project';
+    button.setAttribute('aria-haspopup','dialog');
+    button.append(...summary.cloneNode(true).childNodes);
+    button.onclick=()=>{
+      const title=document.createElement('h2');
+      title.id='panel-title';
+      title.textContent=summary.querySelector('span').textContent;
+      const label=document.createElement('div');
+      label.className='label';
+      label.textContent='Research interests';
+      panel.replaceChildren(label,title,details.querySelector('p').cloneNode(true));
+      dialog.showModal();
+      dialog.scrollTop=0;
+    };
+    details.before(button);
+    details.hidden=true;
   }
- }
- for(const pub of p.publications||[])card($('#papers'),pub,'Publication');
-
-
- $('#contact p').textContent=p.contact;
- for(const bar of document.querySelectorAll('.social')){
-  link(bar,'Email','mailto:'+p.email);
-  link(bar,'LinkedIn',safe(p.linkedin));
-  link(bar,'CV',safe(p.cv));
- }
- $('footer p').textContent='© '+p.name+' · Adelaide, Australia';
- $('footer small').textContent=p.imageCredit||'';
- if(location.hash){
-  const target=document.getElementById(location.hash.slice(1));
-  target?.scrollIntoView({behavior:'instant'});
- }
+  dialog.addEventListener('click',e=>{
+    if(e.target===dialog && e.clientX<dialog.getBoundingClientRect().left)dialog.close();
+  });
 }
 function navigation(){
 const navLinks=[...document.querySelectorAll('nav a')];
@@ -208,13 +228,7 @@ if(!reduce.matches && matchMedia('(pointer:fine)').matches){
  });
 }
 }
-try {
- const data=Array.from(document.querySelectorAll('#data div'),node=>JSON.parse(node.textContent));
- profile(Object.assign({},...data));
- navigation();
-} catch (error) {
- $('#notice').hidden=false;
- $('#notice').textContent='Profile unavailable. Please refresh the page.';
- console.error(error);
-}
-</script></body></html>
+
+navigation();
+</script>
+</body></html>
