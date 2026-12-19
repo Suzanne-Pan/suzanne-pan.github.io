@@ -16,7 +16,7 @@
 </div>
 <main><aside><small>On this page</small><nav></nav></aside>
 <article id="article">{{ content }}</article></main>
-<footer><a href="/blog/">← All notes</a><a href="mailto:{{ site.data.contact.email | escape }}">Email ↗</a><a href="{{ site.data.contact.github | escape }}">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<footer><a href="/blog/">← All notes</a><a href="mailto:{{ site.data.contact.email | escape }}">Email ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>
 const article=document.querySelector('article'), nav=document.querySelector('nav');
 const heads=[...article.querySelectorAll('h2')];
