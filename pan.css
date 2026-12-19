@@ -87,3 +87,18 @@ div.project:after{display:none}
 #notes .project p{font-size:16px;color:var(--soft);margin-bottom:0}
 .allposts{display:inline-block;margin-top:20px;color:var(--gold);border-bottom:1px solid}
 @media(min-width:901px) and (max-height:810px){header{padding-block:32px}nav{gap:6px}}
+
+/* Minimalist sidebar */
+
+@media (min-width: 901px) {
+  header {
+    padding-top: 12vh;
+    padding-bottom: 9vh;
+  }
+}
+
+@media (max-width: 900px) {
+  header {
+    padding-top: 48px;
+  }
+}
