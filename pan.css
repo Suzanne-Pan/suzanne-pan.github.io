@@ -102,3 +102,83 @@ div.project:after{display:none}
     padding-top: 48px;
   }
 }
+
+/* =====================================
+   TECHNICAL EXPERTISE
+   ===================================== */
+
+.expertise-list {
+  margin-top: 24px;
+}
+
+.expertise-item {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+
+  gap: 28px;
+  padding: 24px 0;
+
+  border-top: 1px solid var(--rule);
+
+  transition:
+    background 0.35s ease,
+    padding-left 0.35s ease;
+}
+
+.expertise-item:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.expertise-item h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+
+  color: var(--text);
+  margin: 0;
+
+  transition: color 0.3s ease;
+}
+
+.expertise-item p {
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.2px;
+
+  color: var(--soft);
+  margin: 0;
+}
+
+/* Subtle hover effect */
+
+.expertise-item:hover {
+  background: rgba(255, 255, 255, 0.025);
+  padding-left: 12px;
+}
+
+.expertise-item:hover h4 {
+  color: var(--gold);
+}
+
+/* Mobile */
+
+@media (max-width: 680px) {
+
+  .expertise-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 20px 0;
+  }
+
+  .expertise-item h4 {
+    font-size: 21px;
+  }
+
+  .expertise-item p {
+    font-size: 15px;
+  }
+
+}
