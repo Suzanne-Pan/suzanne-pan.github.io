@@ -3,6 +3,7 @@
   "role": "PhD Candidate · Flinders University",
   "field": "Urban hydrology & stormwater management",
   "headline": "How much rain can a city absorb?",
-  "imageAlt": "Illustration of an urban wetland surrounded by eucalyptus trees",
-  "imageCredit": "Wetland illustration generated with OpenAI"
+  "image": "/uploads/Golden-lit eucalyptus street with open curb inlet.png",
+  "imageAlt": "Stormwater runoff flowing along a tree-lined urban street into a drainage inlet.",
+  "imageCredit": "Urban hydrology illustration generated with OpenAI"
 }
