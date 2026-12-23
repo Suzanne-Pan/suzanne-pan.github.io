@@ -12,9 +12,9 @@ layout: null
 {% assign cv_start = cv | slice: 0, 1 %}
 {% capture socials %}
 <div class="social">
-  <a href="mailto:{{ contact.email | escape }}">Email ↗</a>
-  {% if linkedin_prefix == 'https://' %}<a href="{{ linkedin | escape }}">LinkedIn ↗</a>{% endif %}
-  {% if cv_prefix == 'https://' or cv_start == '/' %}<a href="{{ cv | replace: ' ', '%20' | escape }}">CV ↗</a>{% endif %}
+  <a href="mailto:{{ contact.email | escape }}">Email ↗︎</a>
+  {% if linkedin_prefix == 'https://' %}<a href="{{ linkedin | escape }}">LinkedIn ↗︎</a>{% endif %}
+  {% if cv_prefix == 'https://' or cv_start == '/' %}<a href="{{ cv | replace: ' ', '%20' | escape }}">CV ↗︎</a>{% endif %}
 </div>
 {% endcapture %}
 <!doctype html>
@@ -37,6 +37,37 @@ layout: null
 #study h4{font:400 clamp(28px,2.1vw,37px)/1.15 var(--serif);letter-spacing:-.03em;margin:0}
 @media(max-width:560px){#study h4{font-size:26px}}
 @media print{header{position:static;height:auto}nav,.glow,.contours,dialog{display:none}.layout{display:block}}
+/* Compact mobile masthead. The navigation remains visible without scripts. */
+.menu-toggle{display:none}
+@media screen and (max-width:900px){
+ .layout{width:min(88%,680px)}
+ .layout>header{position:relative;display:block;padding:30px 0 22px;height:auto}
+ header h1{font-size:clamp(32px,9.8vw,54px);line-height:1.13;letter-spacing:-.045em}
+ header.ready h1{padding-right:54px}
+ header .role{font-size:14px;line-height:1.55;margin:12px 0 3px}
+ header .field{font-size:13px;line-height:1.55;text-wrap:pretty}
+ header .social{display:none}
+ header.ready .menu-toggle{position:absolute;right:-6px;top:30px;display:grid;place-content:center;gap:6px;width:44px;height:44px;color:var(--gold)}
+ .menu-toggle span{width:24px;height:1.5px;background:currentColor;transition:transform .22s}
+ .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+ .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+ header nav{margin-top:20px}
+ header.ready nav{display:none}
+ header.ready .menu-toggle[aria-expanded=true]+nav{display:grid;gap:0}
+ header.ready nav a{min-height:48px;border-top:1px solid var(--rule);font:20px var(--serif)}
+ main{padding-top:30px}
+ .label{font-size:10.5px;letter-spacing:.19em;margin-bottom:16px}
+ #about{display:flex;flex-direction:column}
+ #about h2,dialog h2{font-size:clamp(32px,9vw,48px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+ #about #cover{order:1;aspect-ratio:1.95;object-position:68% 58%;margin:22px 0 3px}
+ #about p{order:2;font-size:16px;line-height:1.68;margin:16px 0 0;text-wrap:pretty}
+ .contours{opacity:.35}
+ .project:after{content:"↗︎"}
+ .project span,.item h3,#study h4{font-size:25px}
+ #contact .social a{padding-block:10px}
+ section{scroll-margin-top:22px;padding-bottom:52px}
+ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body id="top">
@@ -54,7 +85,8 @@ layout: null
   <p class="role">{{ home.role | escape }}</p>
   <p class="field">{{ home.field | escape }}</p>
 </div>
-<nav aria-label="Sections">
+<button type="button" class="menu-toggle" aria-controls="site-nav" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+<nav id="site-nav" aria-label="Sections">
 <a href="#about">About</a>
 <a href="#work">Research interests</a>
 <a href="#experience">Experience</a>
@@ -175,6 +207,26 @@ layout: null
 <div id="panel"></div>
 </dialog>
 <script>
+const menuButton=document.querySelector('.menu-toggle');
+const menu=document.getElementById('site-nav');
+function setMenu(open){
+ menuButton.setAttribute('aria-expanded',String(open));
+ menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+menuButton.onclick=()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true');
+menu.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(!a || menuButton.getAttribute('aria-expanded')!=='true')return;
+ setMenu(false);
+ const section=document.querySelector(a.hash);
+ if(section){section.tabIndex=-1;section.focus({preventScroll:true});}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape' && menuButton.getAttribute('aria-expanded')==='true'){
+  setMenu(false);menuButton.focus();
+ }
+});
+document.querySelector('header').classList.add('ready');
 // Enhance native disclosures only when the browser supports modal dialogs.
 const dialog=document.querySelector('dialog');
 if(typeof dialog.showModal==='function'){
@@ -232,3 +284,4 @@ if(!reduce.matches && matchMedia('(pointer:fine)').matches){
 navigation();
 </script>
 </body></html>
+
